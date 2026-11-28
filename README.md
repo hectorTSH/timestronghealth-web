@@ -38,6 +38,19 @@ npm run build
 npm start
 ```
 
+## Error monitoring
+
+Errors, performance traces, and session replays go to the self-hosted Sentry project when the DSN is set. The SDK does nothing when it is missing, so local development and `npm run build` work without it. Do not commit a DSN or any Sentry key. This repo is public.
+
+Set these in the Vercel project. Vercel already provides `VERCEL_ENV` (used as the Sentry environment) and `VERCEL_GIT_COMMIT_SHA` (used as the release). No `SENTRY_AUTH_TOKEN` is required, and the build does not upload source maps.
+
+| Variable | Used by |
+| --- | --- |
+| `NEXT_PUBLIC_SENTRY_DSN` | Browser and edge |
+| `SENTRY_DSN` | Server. Falls back to `NEXT_PUBLIC_SENTRY_DSN` when unset |
+
+The DSN looks like `https://<public key>@hectors-mac-studio.tail834289.ts.net/4` (project 4). Point both variables at that project. Session replay keeps the SDK defaults: all text is masked and all media is blocked. Request and response bodies are not sent.
+
 ## Contact
 
 The contact page offers Call and Email buttons. The phone number and `info@` address come from `src/lib/site.ts` (`tel:` and `mailto:` links). There is no contact form and no `/api/contact` endpoint.
