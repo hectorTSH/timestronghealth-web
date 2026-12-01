@@ -126,6 +126,18 @@ test("JSON-LD describes a service-area business without a street or pin", async 
     business.areaServed.some((place) => place.name === "Buckhead, Atlanta, GA"),
   );
   assert.ok(business.areaServed.some((place) => place.name === "Woodstock"));
+  assert.ok(business.areaServed.some((place) => place.name === "Metro Atlanta"));
+  const atlanta = business.areaServed.find((place) => place.name === "Atlanta");
+  assert.equal(atlanta.containedInPlace.name, "Georgia");
+  assert.equal(atlanta.containedInPlace.containedInPlace.name, "United States");
+  assert.equal(business.openingHours, undefined);
+  assert.equal(business.openingHoursSpecification, undefined);
+  assert.equal(business.aggregateRating, undefined);
+  assert.equal(service.description.includes("concierge"), true);
+  assert.equal(
+    graph.some((node) => String(node.url ?? "").includes("/concierge-fitness")),
+    false,
+  );
   assert.equal(
     business.areaServed.some((place) => /Athens|Oconee|Jackson/.test(place.name)),
     false,
@@ -172,6 +184,62 @@ test("apex and production aliases redirect to the www host", async () => {
     assert.equal(about.status, 308, host);
     assert.equal(about.location, `${origin}/about?ref=seo`);
   }
+});
+
+function decodeEntities(value) {
+  return value
+    .replace(/&amp;/g, "&")
+    .replace(/&apos;|&#39;|&#x27;/gi, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x2F;/gi, "/");
+}
+
+test("homepage images all carry meaningful alt text", async () => {
+  const response = await fetch(new URL("/", baseUrl));
+  const html = await response.text();
+  const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+  assert.equal(imgs.length, 12);
+  for (const img of imgs) {
+    const alt = img.match(/\balt="([^"]*)"/);
+    assert.ok(alt, `missing alt attribute: ${img.slice(0, 120)}`);
+    assert.ok(alt[1].trim().length > 0, `empty alt: ${img.slice(0, 160)}`);
+  }
+  assert.match(html, /alt="Time Strong Health"/);
+  assert.match(html, /alt="BBB Accredited Business"/);
+});
+
+test("about page FAQ markup matches the visible questions", async () => {
+  const response = await fetch(new URL("/about", baseUrl));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+    (match) => JSON.parse(match[1]),
+  );
+  const faq = blocks.find((block) => block["@type"] === "FAQPage");
+  assert.ok(faq, "about page must include FAQPage JSON-LD");
+  assert.ok(faq.mainEntity.length >= 3);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  const visible = decodeEntities(main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " "));
+  for (const item of faq.mainEntity) {
+    assert.equal(item["@type"], "Question");
+    assert.equal(item.acceptedAnswer["@type"], "Answer");
+    assert.ok(visible.includes(item.name), item.name);
+    assert.ok(visible.includes(item.acceptedAnswer.text), item.acceptedAnswer.text);
+  }
+  assert.match(visible, /Concierge fitness for older adults in Atlanta/);
+  assert.match(visible, /no clinic or office to visit/i);
+  assert.doesNotMatch(visible, /233 Arnold/);
+  assert.doesNotMatch(html, /\/concierge-fitness/);
+  assert.doesNotMatch(visible, /aggregateRating|openingHours/i);
+
+  const home = await fetch(new URL("/", baseUrl));
+  const homeHtml = await home.text();
+  assert.doesNotMatch(homeHtml, /"@type":"FAQPage"|\/concierge-fitness/);
+  const sitemap = await fetch(new URL("/sitemap.xml", baseUrl));
+  const xml = await sitemap.text();
+  assert.doesNotMatch(xml, /concierge-fitness/);
+  const removed = await fetch(new URL("/concierge-fitness", baseUrl));
+  assert.equal(removed.status, 404);
 });
 
 test("local and preview hosts are not redirected", async () => {
