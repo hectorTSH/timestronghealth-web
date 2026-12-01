@@ -29,7 +29,7 @@ export function BbbSeal({ className, frameClassName, surface = "auto" }: BbbSeal
   const darkSeal = (
     <Image
       src="/bbb/bbb-h-white.png"
-      alt={surface === "auto" ? "" : "BBB Accredited Business"}
+      alt="BBB Accredited Business"
       width={242}
       height={86}
       className={cn(

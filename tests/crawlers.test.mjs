@@ -92,6 +92,7 @@ test("sitemap.xml lists every public page", async () => {
     "/",
     "/about",
     "/athens",
+    "/concierge-fitness",
     "/contact",
     "/resources",
     "/tos-privacy",

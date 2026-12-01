@@ -50,6 +50,7 @@ export const siteConfig = {
   nav: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
+    { href: "/concierge-fitness", label: "Concierge" },
     { href: "/athens", label: "Athens" },
     { href: "/resources", label: "Resources" },
     { href: "/contact", label: "Contact" },
@@ -60,6 +61,7 @@ export const siteConfig = {
 export const publicPages = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concierge-fitness", changeFrequency: "monthly", priority: 0.8 },
   { path: "/athens", changeFrequency: "monthly", priority: 0.8 },
   { path: "/resources", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },

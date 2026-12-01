@@ -59,7 +59,7 @@ export function SiteLogo({
       />
       <Image
         {...darkLogo}
-        alt=""
+        alt="Time Strong Health"
         className={cn(imgClass, "hidden dark:block")}
         priority={priority}
         aria-hidden

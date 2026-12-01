@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 const baseUrl = process.env.TEST_BASE_URL || "http://127.0.0.1:3105";
-const routes = ["/", "/about", "/resources", "/contact", "/tos-privacy"];
+const routes = ["/", "/about", "/concierge-fitness", "/resources", "/contact", "/tos-privacy"];
 const socials = [
   { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61593509804372" },
   { name: "LinkedIn", url: "https://www.linkedin.com/company/time-strong-health-llc/" },

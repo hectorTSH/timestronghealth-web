@@ -72,6 +72,9 @@ export function Header({ variant }: HeaderProps) {
                   href={item.href}
                   className={cn(
                     "rounded-full px-4 py-2 text-base font-medium transition lg:px-2.5 xl:px-4",
+                    // The tagline sits in this row and shrinks first. Concierge
+                    // fits from xl up; below that it stays in the menu and footer.
+                    item.href === "/concierge-fitness" && "hidden xl:inline-flex",
                     active
                       ? "bg-brand-soft text-foreground"
                       : "text-muted hover:text-foreground",
