@@ -239,25 +239,6 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section id="concierge-fitness">
-        <SectionHeading
-          eyebrow="Concierge fitness"
-          title="Concierge fitness for older adults in Atlanta"
-          description="Private-pay, one-on-one coaching that comes to your home. No gym, no travel, and no waiting room — sessions happen on your schedule, in a familiar place."
-        />
-        <p className="max-w-3xl text-lg text-muted">
-          It is for older adults, including people living with Parkinson&apos;s
-          Disease and other neurological movement challenges, and the people
-          who care for them. Serving {siteConfig.serviceArea}. There is no
-          clinic or office to visit.
-        </p>
-        <div className="mt-6">
-          <Button href="/concierge-fitness" variant="ghost">
-            How concierge fitness works
-          </Button>
-        </div>
-      </Section>
-
       <Section tone="dark" id="founder">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-lg lg:mx-0">

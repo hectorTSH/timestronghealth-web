@@ -17,11 +17,6 @@ const pages = [
     h1: "In-home personal trainer for older adults in Atlanta",
   },
   {
-    path: "/concierge-fitness",
-    title: "Concierge Fitness for Older Adults in Atlanta | Time Strong Health",
-    h1: "Concierge fitness for older adults in Atlanta",
-  },
-  {
     path: "/athens",
     title:
       "Athens’ Trusted Names, Now Making House Calls Too. | Time Strong Health",
@@ -138,12 +133,11 @@ test("JSON-LD describes a service-area business without a street or pin", async 
   assert.equal(business.openingHours, undefined);
   assert.equal(business.openingHoursSpecification, undefined);
   assert.equal(business.aggregateRating, undefined);
-  const concierge = graph.find(
-    (node) => node["@type"] === "Service" && node.name === "Concierge fitness for older adults",
+  assert.equal(service.description.includes("concierge"), true);
+  assert.equal(
+    graph.some((node) => String(node.url ?? "").includes("/concierge-fitness")),
+    false,
   );
-  assert.ok(concierge);
-  assert.equal(concierge.url, `${origin}/concierge-fitness`);
-  assert.equal(concierge.offers, undefined);
   assert.equal(
     business.areaServed.some((place) => /Athens|Oconee|Jackson/.test(place.name)),
     false,
@@ -214,16 +208,16 @@ test("homepage images all carry meaningful alt text", async () => {
   assert.match(html, /alt="BBB Accredited Business"/);
 });
 
-test("concierge FAQ markup matches the visible questions and stays off other pages", async () => {
-  const response = await fetch(new URL("/concierge-fitness", baseUrl));
+test("about page FAQ markup matches the visible questions", async () => {
+  const response = await fetch(new URL("/about", baseUrl));
   assert.equal(response.status, 200);
   const html = await response.text();
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
     (match) => JSON.parse(match[1]),
   );
   const faq = blocks.find((block) => block["@type"] === "FAQPage");
-  assert.ok(faq, "concierge page must include FAQPage JSON-LD");
-  assert.ok(faq.mainEntity.length >= 4);
+  assert.ok(faq, "about page must include FAQPage JSON-LD");
+  assert.ok(faq.mainEntity.length >= 3);
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
   const visible = decodeEntities(main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " "));
   for (const item of faq.mainEntity) {
@@ -232,16 +226,20 @@ test("concierge FAQ markup matches the visible questions and stays off other pag
     assert.ok(visible.includes(item.name), item.name);
     assert.ok(visible.includes(item.acceptedAnswer.text), item.acceptedAnswer.text);
   }
+  assert.match(visible, /Concierge fitness for older adults in Atlanta/);
   assert.match(visible, /no clinic or office to visit/i);
   assert.doesNotMatch(visible, /233 Arnold/);
+  assert.doesNotMatch(html, /\/concierge-fitness/);
   assert.doesNotMatch(visible, /aggregateRating|openingHours/i);
 
   const home = await fetch(new URL("/", baseUrl));
   const homeHtml = await home.text();
-  assert.doesNotMatch(homeHtml, /"@type":"FAQPage"/);
-  const about = await fetch(new URL("/about", baseUrl));
-  const aboutHtml = await about.text();
-  assert.doesNotMatch(aboutHtml, /"@type":"FAQPage"/);
+  assert.doesNotMatch(homeHtml, /"@type":"FAQPage"|\/concierge-fitness/);
+  const sitemap = await fetch(new URL("/sitemap.xml", baseUrl));
+  const xml = await sitemap.text();
+  assert.doesNotMatch(xml, /concierge-fitness/);
+  const removed = await fetch(new URL("/concierge-fitness", baseUrl));
+  assert.equal(removed.status, 404);
 });
 
 test("local and preview hosts are not redirected", async () => {

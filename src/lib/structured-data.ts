@@ -116,18 +116,7 @@ export function buildStructuredData() {
         provider: { "@id": businessId },
         areaServed,
         description:
-          "Private-pay, one-on-one, in-home concierge fitness and wellness for older adults in Atlanta, including people living with Parkinson's and other movement challenges. Sessions take place in the client's home.",
-      },
-      {
-        "@type": "Service",
-        "@id": `${siteConfig.url}/concierge-fitness#service`,
-        name: "Concierge fitness for older adults",
-        serviceType: "Concierge in-home fitness and wellness coaching",
-        url: `${siteConfig.url}/concierge-fitness`,
-        provider: { "@id": businessId },
-        areaServed,
-        description:
-          "Private-pay, one-on-one concierge fitness for older adults that comes to the client's home in Buckhead, Midtown, Sandy Springs, and Woodstock, including people living with Parkinson's and other movement challenges. There is no clinic or office to visit.",
+          "Private-pay, one-on-one, in-home concierge fitness and wellness for older adults in Atlanta and the surrounding areas — Buckhead, Midtown, Sandy Springs, and Woodstock — including people living with Parkinson's and other movement challenges. Sessions take place in the client's home. There is no clinic or office to visit.",
       },
       {
         "@type": "Person",
