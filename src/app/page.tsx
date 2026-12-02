@@ -194,7 +194,7 @@ export default function HomePage() {
             <p className="mt-5 text-base leading-relaxed text-muted">
               Time Strong Health bridges the gap between skilled rehabilitation
               and long-term functional fitness. Our founder, Hector A. Mallar,
-              DPT, CSFS, brings over 15 years of experience working with active
+              DPT, SFS, brings over 15 years of experience working with active
               adults with movement challenges — now applied through private-pay
               fitness and wellness programming designed to sustain mobility,
               support fall-risk reduction goals, and support quality of life well beyond the
@@ -253,12 +253,12 @@ export default function HomePage() {
           <div>
             <SectionHeading
               eyebrow="Meet the founder"
-              title="Hector A. Mallar, DPT, CSFS"
+              title="Hector A. Mallar, DPT, SFS"
               light
             />
             <div className="max-w-3xl space-y-5 text-lg text-neutral-300">
               <p>
-                Hector A. Mallar, DPT, CSFS founded Time Strong Health after
+                Hector A. Mallar, DPT, SFS founded Time Strong Health after
                 watching his own grandparents navigate through movement
                 challenges, and recognizing how few options existed between
                 clinical rehab and going it alone.

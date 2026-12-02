@@ -44,11 +44,11 @@ test("short Athens page is a February 2027 partnership landing with three brief 
   assert.match(text, /Coming February 2027/);
   assert.match(text, /Athens, GA and nearby Oconee and Jackson counties/);
   assert.match(text, /concierge in-home fitness and wellness for older adults/);
-  assert.match(text, /Founded by Hector A\. Mallar, DPT, CSFS/);
+  assert.match(text, /Founded by Hector A\. Mallar, DPT, SFS/);
   assert.ok(text.indexOf("Coming February 2027") < text.indexOf("Athens’ Trusted Names"));
   assert.ok(text.indexOf("Now Making House Calls") < text.indexOf("Athens, GA"));
   assert.doesNotMatch(text, /ATHENS, GA/);
-  assert.match(text, /Hector A\. Mallar, DPT, CSFS/);
+  assert.match(text, /Hector A\. Mallar, DPT, SFS/);
   assert.match(text, /fall risk reduction/);
   assert.match(text, /A doctor's referral with medical clearance, or a completed PAR-Q\+, is required/);
   assert.match(text, /complement or follow skilled rehabilitation/);
@@ -92,7 +92,7 @@ test("the longer Athens page is archived off the public nav", async () => {
   const text = mainText(html);
   assert.match(text, /Four things, then we can begin/);
   assert.match(text, /What to know before you refer/);
-  assert.match(text, /Hector A\. Mallar, DPT, CSFS/);
+  assert.match(text, /Hector A\. Mallar, DPT, SFS/);
   assert.match(text, /Ryan Marsh — Owner, Athens Personal Fitness/);
   assert.match(text, /Toni Haynes — Lead Trainer, Athens/);
   assert.doesNotMatch(html, /href="\/athens-full"/);

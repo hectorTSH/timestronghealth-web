@@ -90,7 +90,7 @@ export function buildStructuredData() {
       {
         "@type": "Person",
         "@id": personId,
-        name: "Hector A. Mallar, DPT, CSFS",
+        name: "Hector A. Mallar, DPT, SFS",
         jobTitle: "Founder",
         worksFor: { "@id": businessId },
         url: `${siteConfig.url}/about`,

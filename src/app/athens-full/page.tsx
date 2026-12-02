@@ -88,7 +88,7 @@ const beforeYouBegin = [
 
 const proof = [
   {
-    title: "Hector A. Mallar, DPT, CSFS",
+    title: "Hector A. Mallar, DPT, SFS",
     detail: "Founder",
   },
   {
@@ -362,7 +362,7 @@ export default function AthensPage() {
                   Private-pay, concierge, in-home, one-on-one fitness and wellness.
                   One coach comes to the home. Programming centers on strength,
                   balance, mobility, and fall risk reduction, shaped around daily
-                  life. Hector A. Mallar, DPT, CSFS brings over 15 years of
+                  life. Hector A. Mallar, DPT, SFS brings over 15 years of
                   experience with active adults who live with movement challenges —
                   applied here as fitness and wellness. In Athens, sessions are
                   delivered in partnership with Athens Personal Fitness. Ryan Marsh
@@ -440,7 +440,7 @@ export default function AthensPage() {
           </Card>
           <div className="space-y-6">
             <Card>
-              <h3 className="text-2xl">Hector A. Mallar, DPT, CSFS</h3>
+              <h3 className="text-2xl">Hector A. Mallar, DPT, SFS</h3>
               <p className="mt-3 text-base text-muted">
                 Founder of Time Strong Health™. Over 15 years of experience
                 working with active adults with movement challenges, now applied
@@ -528,7 +528,7 @@ export default function AthensPage() {
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-lg lg:mx-0">
             <Image
               src="/images/founder-headshot.png"
-              alt="Hector A. Mallar, DPT, CSFS, founder of Time Strong Health™"
+              alt="Hector A. Mallar, DPT, SFS, founder of Time Strong Health™"
               fill
               sizes="(max-width: 1024px) 90vw, 36vw"
               className="img-fade object-cover object-top"
@@ -537,12 +537,12 @@ export default function AthensPage() {
           <div>
             <SectionHeading
               eyebrow="The founder"
-              title="Hector A. Mallar, DPT, CSFS"
+              title="Hector A. Mallar, DPT, SFS"
               light
             />
             <div className="max-w-3xl space-y-5 text-lg text-neutral-300">
               <p>
-                Hector A. Mallar, DPT, CSFS founded Time Strong Health™ after
+                Hector A. Mallar, DPT, SFS founded Time Strong Health™ after
                 watching his own grandparents navigate movement challenges, and
                 recognizing how few options existed between the end of skilled
                 rehabilitation and going it alone.
