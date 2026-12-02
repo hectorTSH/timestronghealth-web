@@ -30,7 +30,7 @@ const audiences = [
     number: "02",
     eyebrow: "Referring clinicians",
     title: "For referrals.",
-    text: "Private-pay, in-home fitness that can complement or follow skilled rehabilitation. Founded by Hector A. Mallar, DPT, CSFS",
+    text: "Private-pay, in-home fitness that can complement or follow skilled rehabilitation. Founded by Hector A. Mallar, DPT, SFS",
   },
 ];
 

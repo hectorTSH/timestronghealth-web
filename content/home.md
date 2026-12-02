@@ -25,7 +25,7 @@ We focus on what matters most in daily life: moving with confidence, staying str
 - Education and confidence-building so you feel prepared, not overwhelmed
 
 ## For Referring Physicians
-Time Strong Health bridges the gap between skilled rehabilitation and long-term functional fitness. Our founder, Hector A. Mallar, DPT, CSFS, brings over 15 years of experience working with active adults with movement challenges — now applied through private-pay fitness and wellness programming designed to sustain mobility, support fall-risk reduction goals, and support quality of life well beyond the episode of care. If you're looking for a trusted fitness and wellness resource for your patients post-discharge, contact us to learn more or request our provider information packet.
+Time Strong Health bridges the gap between skilled rehabilitation and long-term functional fitness. Our founder, Hector A. Mallar, DPT, SFS, brings over 15 years of experience working with active adults with movement challenges — now applied through private-pay fitness and wellness programming designed to sustain mobility, support fall-risk reduction goals, and support quality of life well beyond the episode of care. If you're looking for a trusted fitness and wellness resource for your patients post-discharge, contact us to learn more or request our provider information packet.
 
 ## Programs / What We Do
 ### Balance & Fall-Risk Reduction
@@ -41,9 +41,9 @@ One-on-one sessions in your home focused on daily-living movements.
 Progressive plans that adapt to your goals and abilities.
 
 ## Meet the Founder
-Hector A. Mallar, DPT, CSFS
+Hector A. Mallar, DPT, SFS
 
-Hector A. Mallar, DPT, CSFS founded Time Strong Health after watching his own grandparents navigate the challenges of aging and movement challenges — and recognizing how few options existed between clinical rehab and going it alone.
+Hector A. Mallar, DPT, SFS founded Time Strong Health after watching his own grandparents navigate the challenges of aging and movement challenges — and recognizing how few options existed between clinical rehab and going it alone.
 
 Hector brings over 15 years of experience optimizing movement and helping older adults work on fall-risk reduction through exercise, incorporating deep clinical knowledge into every session. Today, he applies that expertise through fitness and wellness programming — helping clients stay active, strong, and independent for as long as possible.
 

@@ -137,7 +137,7 @@ test("JSON-LD describes a service-area business without a street or pin", async 
     "https://www.google.com/maps?cid=1694578028783323055",
   ]);
   assert.doesNotMatch(raw, /maps\.app\.goo\.gl|g\.page/);
-  assert.equal(person.name, "Hector A. Mallar, DPT, CSFS");
+  assert.equal(person.name, "Hector A. Mallar, DPT, SFS");
   assert.equal(person.jobTitle, "Founder");
   assert.equal(service.offers, undefined);
   assert.doesNotMatch(raw, /Physician|MedicalClinic|PhysicalTherapy|priceRange|"geo"/);
