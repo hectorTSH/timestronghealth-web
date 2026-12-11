@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
+import { faqPageJson } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "In-Home Fitness for Older Adults in Atlanta",
@@ -58,9 +59,35 @@ const differentiators = [
   },
 ];
 
+const faqs = [
+  {
+    question: "Where do sessions happen?",
+    answer:
+      "In the client's home in Buckhead, Midtown, Sandy Springs, and Woodstock. There is no clinic or office to visit.",
+  },
+  {
+    question: "Who is this for?",
+    answer:
+      "Older adults in Atlanta, including people living with Parkinson's Disease and other neurological movement challenges, and the people who care for them.",
+  },
+  {
+    question: "Is this physical therapy, and does Medicare cover it?",
+    answer:
+      "No. This is fitness and wellness coaching. It is not physical therapy, it is not a medically necessary treatment, and it is not covered by Medicare or insurance. Clients should have medical clearance for exercise when appropriate.",
+  },
+  {
+    question: "How do I ask about a session?",
+    answer: `Call or text ${siteConfig.phone} or email ${siteConfig.email}. We typically respond within 24–48 hours.`,
+  },
+] as const;
+
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: faqPageJson(faqs) }}
+      />
       <Section className="hero-wash border-b border-border pb-12 pt-16 sm:pt-20">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
@@ -110,6 +137,17 @@ export default function AboutPage() {
             you feel and what you&apos;re able to do.
           </p>
         </div>
+      </Section>
+
+      <Section>
+        <SectionHeading title="Concierge fitness for older adults in Atlanta" />
+        <p className="max-w-3xl text-lg text-muted">
+          Time Strong Health provides concierge in-home fitness for older adults
+          in Atlanta and the surrounding areas — Buckhead, Midtown, Sandy Springs,
+          and Woodstock. Sessions are private-pay and one-on-one, in your own
+          home, on your schedule. No gyms, no travel, no waiting rooms, and no
+          clinic or office to visit.
+        </p>
       </Section>
 
       <Section tone="muted">
@@ -165,6 +203,18 @@ export default function AboutPage() {
             <Card key={item.title}>
               <h3 className="text-2xl">{item.title}</h3>
               <p className="mt-3 text-base text-muted">{item.description}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="questions">
+        <SectionHeading title="Common questions" />
+        <div className="grid gap-6 lg:grid-cols-2">
+          {faqs.map((item) => (
+            <Card key={item.question}>
+              <h3 className="text-2xl">{item.question}</h3>
+              <p className="mt-3 text-base text-muted">{item.answer}</p>
             </Card>
           ))}
         </div>

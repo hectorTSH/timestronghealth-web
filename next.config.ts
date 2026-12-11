@@ -16,6 +16,10 @@ if (process.env.VERCEL_GIT_COMMIT_SHA) {
 const nextConfig: NextConfig = {
   ...(Object.keys(publicSentryEnv).length > 0 ? { env: publicSentryEnv } : {}),
   async redirects() {
+    // Host canonicalization only. Plain http is upgraded to https by the
+    // Vercel CDN with a 308 before these rules run. That upgrade is not a
+    // project setting and cannot be turned off, so an app-level proto rule
+    // would never see the http request.
     return nonCanonicalHosts.map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
