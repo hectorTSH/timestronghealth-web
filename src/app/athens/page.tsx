@@ -165,7 +165,7 @@ export default function AthensPage() {
         <SectionHeading
           eyebrow="The Athens list"
           title="Be first through the door"
-          description="Tell us if you are joining for yourself, for someone you love, or as a referring clinician. We'll reach out before early 2027."
+          description="Tell us if you are joining for yourself, for someone you love, or as a referring clinician. We'll reach out before Athens sessions open."
         />
         <div className="max-w-3xl">
           <AthensInterestForm />
