@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Athens’ Trusted Names, Now Making House Calls Too.",
   description:
-    "Coming February 2027. Time Strong Health™ is partnering with Athens Personal Fitness to provide concierge in-home fitness and wellness for older adults, with coverage in Athens, GA and nearby Oconee and Jackson counties.",
+    "Coming Early 2027. Time Strong Health™ is partnering with Athens Personal Fitness to provide concierge in-home fitness and wellness for older adults, with coverage in Athens, GA and nearby Oconee and Jackson counties.",
   path: "/athens",
 });
 
@@ -51,7 +51,7 @@ export default function AthensPage() {
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-x-12">
           <div className="relative z-10 @container">
             <p className="font-serif text-3xl italic text-brand sm:text-4xl">
-              Coming February 2027.
+              Coming Early 2027.
             </p>
             <h1 className="mt-3 text-[clamp(1.2rem,7.2cqi,3.4rem)] leading-[1.08] sm:mt-4">
               <span className="block whitespace-nowrap">Athens’ Trusted Names,</span>
@@ -165,7 +165,7 @@ export default function AthensPage() {
         <SectionHeading
           eyebrow="The Athens list"
           title="Be first through the door"
-          description="Tell us if you are joining for yourself, for someone you love, or as a referring clinician. We'll reach out before February 2027."
+          description="Tell us if you are joining for yourself, for someone you love, or as a referring clinician. We'll reach out before early 2027."
         />
         <div className="max-w-3xl">
           <AthensInterestForm />
