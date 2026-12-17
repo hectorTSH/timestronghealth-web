@@ -5,7 +5,7 @@ const personId = `${siteConfig.url}/about#hector`;
 
 /**
  * Current service area only. Athens, Oconee County, and Jackson County are
- * coming February 2027 via /athens. Do not add them here until sessions
+ * coming early 2027 via /athens. Do not add them here until sessions
  * are actually offered.
  */
 const areaServed = [
