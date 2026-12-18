@@ -9,7 +9,7 @@ export const GOOGLE_BUSINESS_PROFILE_URL: {
   review: string;
 } = {
   profile: "https://maps.app.goo.gl/6KcjnnUjDTtJtmiZ9",
-  review: "https://g.page/r/CTcRsMTQObs4EBM/review",
+  review: "https://g.page/r/Ca_Hzym9WYQXEBM/review",
 };
 
 /** Stable Maps identity for JSON-LD. Short links stay on the visible anchors. */
