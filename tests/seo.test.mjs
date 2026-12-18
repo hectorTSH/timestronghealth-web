@@ -145,7 +145,7 @@ test("JSON-LD describes a service-area business without a street or pin", async 
 
 test("Google profile and review links render on the contact page and in the footer", async () => {
   const profile = "https://maps.app.goo.gl/6KcjnnUjDTtJtmiZ9";
-  const review = "https://g.page/r/CTcRsMTQObs4EBM/review";
+  const review = "https://g.page/r/Ca_Hzym9WYQXEBM/review";
   const response = await fetch(new URL("/contact", baseUrl));
   const html = await response.text();
   const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
